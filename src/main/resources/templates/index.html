@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="GeminiAI Studio — Powered by Google Gemini and Spring AI. Chat, generate recipes, explain code, and translate text." />
+    <title>GeminiAI Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+
+<div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+</div>
+
+<header class="header">
+    <div class="header-inner">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#grad1)" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="url(#grad1)" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="url(#grad1)" stroke-width="2" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="grad1" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#818cf8"/>
+                            <stop offset="100%" stop-color="#34d399"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="logo-text">GeminiAI<span class="logo-accent"> Studio</span></span>
+        </div>
+        <div class="header-badge">
+            <span class="pulse-dot"></span>
+            Powered by Gemini 2.0 Flash
+        </div>
+    </div>
+</header>
+
+<main class="main">
+    <section class="hero">
+        <h1 class="hero-title">Your AI <span class="gradient-text">Command Center</span></h1>
+        <p class="hero-subtitle">Chat, cook, code, and communicate — all powered by Google Gemini</p>
+    </section>
+
+    <div class="mode-selector" role="tablist" aria-label="AI Modes">
+        <button class="mode-btn active" id="btn-chat" data-mode="chat" role="tab" aria-selected="true" aria-controls="panel-chat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            Chat
+        </button>
+        <button class="mode-btn" id="btn-recipe" data-mode="recipe" role="tab" aria-selected="false" aria-controls="panel-recipe">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+            Recipe
+        </button>
+        <button class="mode-btn" id="btn-code" data-mode="code" role="tab" aria-selected="false" aria-controls="panel-code">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            Code
+        </button>
+        <button class="mode-btn" id="btn-translate" data-mode="translate" role="tab" aria-selected="false" aria-controls="panel-translate">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            Translate
+        </button>
+    </div>
+
+    <div class="panel-container">
+        <div class="panel active" id="panel-chat" role="tabpanel" aria-labelledby="btn-chat">
+            <div class="chat-window" id="chat-messages">
+                <div class="message message-ai">
+                    <div class="message-avatar ai-avatar">G</div>
+                    <div class="message-bubble">
+                        <p>Hello! I'm your Gemini AI assistant. Ask me anything — from complex questions to creative writing. What's on your mind?</p>
+                    </div>
+                </div>
+            </div>
+            <form class="input-form" id="chat-form" onsubmit="sendChat(event)">
+                <div class="input-wrapper">
+                    <textarea
+                        id="chat-input"
+                        class="chat-input"
+                        placeholder="Ask Gemini anything..."
+                        rows="1"
+                        aria-label="Chat message input"
+                        onkeydown="handleEnter(event, 'chat-form')"
+                    ></textarea>
+                    <button type="submit" class="send-btn" id="chat-send-btn" aria-label="Send message">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="panel" id="panel-recipe" role="tabpanel" aria-labelledby="btn-recipe">
+            <div class="feature-header">
+                <div class="feature-icon recipe-icon">🍳</div>
+                <div>
+                    <h2 class="feature-title">Recipe Generator</h2>
+                    <p class="feature-desc">List your ingredients and get a complete recipe from a professional chef AI.</p>
+                </div>
+            </div>
+            <form class="feature-form" id="recipe-form" onsubmit="sendFeature(event, 'recipe')">
+                <label for="recipe-input" class="form-label">What ingredients do you have?</label>
+                <textarea
+                    id="recipe-input"
+                    class="feature-input"
+                    placeholder="e.g. chicken breast, garlic, olive oil, lemon, rosemary, potatoes..."
+                    rows="4"
+                    aria-label="Ingredients input"
+                ></textarea>
+                <button type="submit" class="feature-btn recipe-btn" id="recipe-send-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path></svg>
+                    Generate Recipe
+                </button>
+            </form>
+            <div class="result-box" id="recipe-result" aria-live="polite"></div>
+        </div>
+
+        <div class="panel" id="panel-code" role="tabpanel" aria-labelledby="btn-code">
+            <div class="feature-header">
+                <div class="feature-icon code-icon">⚡</div>
+                <div>
+                    <h2 class="feature-title">Code Explainer</h2>
+                    <p class="feature-desc">Paste any code and get a detailed explanation with potential improvements.</p>
+                </div>
+            </div>
+            <form class="feature-form" id="code-form" onsubmit="sendFeature(event, 'code')">
+                <label for="code-input" class="form-label">Paste your code below</label>
+                <textarea
+                    id="code-input"
+                    class="feature-input code-font"
+                    placeholder="function fibonacci(n) {&#10;  if (n &lt;= 1) return n;&#10;  return fibonacci(n-1) + fibonacci(n-2);&#10;}"
+                    rows="8"
+                    aria-label="Code input"
+                ></textarea>
+                <button type="submit" class="feature-btn code-btn" id="code-send-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    Explain Code
+                </button>
+            </form>
+            <div class="result-box" id="code-result" aria-live="polite"></div>
+        </div>
+
+        <div class="panel" id="panel-translate" role="tabpanel" aria-labelledby="btn-translate">
+            <div class="feature-header">
+                <div class="feature-icon translate-icon">🌍</div>
+                <div>
+                    <h2 class="feature-title">AI Translator</h2>
+                    <p class="feature-desc">Translate any text into 100+ languages with natural, context-aware accuracy.</p>
+                </div>
+            </div>
+            <form class="feature-form" id="translate-form" onsubmit="sendTranslate(event)">
+                <label for="translate-input" class="form-label">Text to translate</label>
+                <textarea
+                    id="translate-input"
+                    class="feature-input"
+                    placeholder="Enter text to translate..."
+                    rows="4"
+                    aria-label="Text to translate"
+                ></textarea>
+                <div class="translate-controls">
+                    <div class="select-wrapper">
+                        <label for="target-language" class="form-label">Target Language</label>
+                        <select id="target-language" class="language-select" aria-label="Target language">
+                            <option value="Spanish">Spanish</option>
+                            <option value="French">French</option>
+                            <option value="German">German</option>
+                            <option value="Japanese">Japanese</option>
+                            <option value="Mandarin Chinese">Mandarin Chinese</option>
+                            <option value="Hindi">Hindi</option>
+                            <option value="Arabic">Arabic</option>
+                            <option value="Portuguese">Portuguese</option>
+                            <option value="Russian">Russian</option>
+                            <option value="Italian">Italian</option>
+                            <option value="Korean">Korean</option>
+                            <option value="Dutch">Dutch</option>
+                            <option value="Swedish">Swedish</option>
+                            <option value="Turkish">Turkish</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="feature-btn translate-btn" id="translate-send-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        Translate
+                    </button>
+                </div>
+            </form>
+            <div class="result-box" id="translate-result" aria-live="polite"></div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>Built with <span class="gradient-text">Spring AI</span> + Google Gemini</p>
+</footer>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
